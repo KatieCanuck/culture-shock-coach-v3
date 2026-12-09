@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Culture Shock Coach · District 5010 Rotary Youth Exchange</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --glacier:#12305E;--rotary:#17458F;--sun:#F7A81B;--sunsoft:#FFF3D6;--aurora:#1E9E8F;--aurorasoft:#E0F4F1;
+ --ink:#13213A;--soft:#4E5D75;--line:#D3DDEA;--bg:#FFFFFF;--snow:#F4F8FC;--ice:#E3EEF7;
+ --ok:#1B7A4B;--okbg:#E3F4EA;--err:#B3261E;--errbg:#FCEAE8;
+ --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+ color-scheme:light}
+@media(prefers-color-scheme:dark){:root{
+ --glacier:#CFE0F7;--rotary:#8DB2EE;--sun:#FDBB3C;--sunsoft:#3A2E12;--aurora:#5FD1C2;--aurorasoft:#11302D;
+ --ink:#EDF2F9;--soft:#B3C0D3;--line:#2E3B52;--bg:#0E1626;--snow:#152036;--ice:#1B2943;
+ --ok:#7FD3A6;--okbg:#14301F;--err:#F09A93;--errbg:#3A2020;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--body);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:var(--display);color:var(--glacier);line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(1.8rem,4.5vw,2.9rem);font-weight:800;margin:.1em 0 .35em}
+h2{font-size:1.4rem;font-weight:800;margin:.2em 0 .5em}h3{font-size:1.08rem;font-weight:600;margin:.2em 0 .4em}
+p{max-width:68ch}
+a{color:var(--rotary)}
+/* top bar */
+.top{position:relative;z-index:20;background:var(--glacier);color:#fff;padding:env(safe-area-inset-top,0) 0 0}
+@media(prefers-color-scheme:dark){.top{background:#0A1F40}}
+.bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:#fff;text-decoration:none}
+.brand img{width:44px;height:44px;display:block}
+.brand b{font-family:var(--display);font-size:1.15rem;font-weight:800;display:block;line-height:1.1}
+.brand small{font-size:.78rem;opacity:.85}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:#DCE7F6;font:700 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:10px;cursor:pointer}
+.tabs button[aria-current="page"]{background:var(--sun);color:#12305E}
+.person{background:transparent;color:var(--sun);border:2px solid var(--sun);border-radius:999px;font:700 .9rem var(--body);min-height:44px;padding:8px 14px;cursor:pointer}
+.notice{background:var(--sunsoft);color:var(--ink);font-size:.86rem;padding:7px 18px;text-align:center}
+@media(min-width:760px){.top{position:sticky;top:0}}
+main{max-width:1120px;margin:0 auto;padding:22px 18px 60px}
+/* buttons and forms */
+button{font:inherit}
+.btn{font:700 1rem var(--body);min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--rotary);background:transparent;color:var(--rotary);cursor:pointer}
+.btn.pri{background:var(--rotary);color:#fff}
+@media(prefers-color-scheme:dark){.btn.pri{color:#0E1626}}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#12305E}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+textarea,input[type=text]{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+label.lbl{display:block;font-weight:700;margin:12px 0 6px}
+.hint{font-size:.86rem;color:var(--soft);margin:6px 0 10px}
+[hidden]{display:none!important}
+/* gate */
+#gate{max-width:460px;margin:8vh auto;padding:28px;background:var(--snow);border-radius:22px;border:1.5px solid var(--line);text-align:left}
+#gate img{width:96px}
+/* home */
+.hero{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-items:center;padding:6px 0 4px}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.hero figure{margin:0}.hero figure img{width:100%;display:block;border-radius:22px;border-bottom:8px solid var(--sun);aspect-ratio:960/397;object-fit:cover}
+.hero figcaption{font-size:.84rem;color:var(--soft);margin-top:6px}
+.hero p{font-size:1.1rem;color:var(--soft)}
+.journey{background:linear-gradient(180deg,var(--snow),var(--ice));border-radius:26px;padding:10px 6px 0;margin:10px 0 18px;overflow:hidden}
+.journey svg{display:block;width:100%;height:auto}
+.journey .stop{cursor:pointer}
+.journey .stop circle.dot{fill:var(--bg);stroke:var(--rotary);stroke-width:4}
+.journey .stop.done circle.dot{fill:var(--sun);stroke:var(--glacier)}
+.journey .stop text{font:800 22px var(--display);fill:var(--glacier)}
+.journey .stop text.sub{font:400 15px var(--body);fill:var(--soft)}
+.journey .stop:focus{outline:none}
+@media(max-width:640px){.journey .stop text.t{font-size:54px}.journey .stop text.sub{display:none}.journey .stop circle.dot{stroke-width:7}}.journey .stop:focus-visible circle.dot{stroke:var(--sun);stroke-width:7}
+.stops{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.stops{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stopcard{position:relative;padding:18px 18px 20px;border-top:6px solid var(--rotary);background:var(--snow);border-radius:4px 4px 18px 18px}
+.stopcard.l2{border-top-color:var(--aurora)}.stopcard.l3{border-top-color:var(--sun)}
+.stopcard .lvl{font:700 .85rem var(--body);color:var(--soft)}
+.stopcard .tag{display:inline-block;background:var(--sunsoft);border-radius:8px;padding:2px 8px;font-size:.82rem;margin:4px 0}
+.meter{height:10px;background:var(--ice);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;background:var(--aurora);border-radius:99px}
+.stamp{position:absolute;top:10px;right:12px;width:74px;height:74px;border:3px dashed var(--aurora);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--aurora);font:800 .72rem/1.1 var(--display);transform:rotate(-12deg);padding:6px}
+.record{margin-top:26px;padding:20px;border:2px dashed var(--line);border-radius:20px;display:grid;gap:8px}
+.check{list-style:none;padding:0;margin:4px 0}
+.check li{padding:4px 0 4px 30px;position:relative}
+.check li:before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line)}
+.check li.y:before{background:var(--aurora);border-color:var(--aurora)}
+.check li.y:after{content:"";position:absolute;left:6px;top:11px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+/* section layout */
+.split{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.split{grid-template-columns:250px minmax(0,1fr)}}
+.side{align-self:start}
+@media(min-width:900px){.side{position:sticky;top:96px}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.steps button{width:100%;text-align:left;background:transparent;border:0;border-left:4px solid var(--line);color:var(--ink);font:600 .95rem var(--body);min-height:44px;padding:8px 12px;cursor:pointer;border-radius:0 10px 10px 0}
+.steps button[aria-current="step"]{border-left-color:var(--sun);background:var(--snow)}
+.steps button .tick{color:var(--aurora);font-weight:800}
+.panel{background:var(--bg)}
+.lesson{max-width:760px}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px;border-bottom:2px solid var(--line)}
+.subtabs button{background:transparent;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;font:700 1rem var(--body);color:var(--soft);min-height:46px;padding:8px 14px;cursor:pointer}
+.subtabs button[aria-selected="true"]{color:var(--glacier);border-bottom-color:var(--sun)}
+.intro{color:var(--soft)}
+.feedback{border-radius:12px;padding:12px 14px;margin:12px 0;border-left:6px solid var(--line);background:var(--snow)}
+.feedback strong{display:block}
+.feedback.ok{border-color:var(--ok);background:var(--okbg)}.feedback.err{border-color:var(--err);background:var(--errbg)}
+.feedback.coach{border-color:var(--sun)}
+.vignette{background:var(--snow);border-radius:16px;padding:16px 18px;margin:10px 0;font-size:1.05rem;position:relative}
+.vignette:before{content:"";position:absolute;left:-1px;top:16px;bottom:16px;width:5px;background:var(--aurora);border-radius:4px}
+.meta{font-weight:700;color:var(--soft);font-size:.92rem}
+fieldset{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0}
+legend{font-weight:700;padding:0 6px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:10px}
+.option input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--rotary)}
+.option.correct-mark{background:var(--okbg)}.option.incorrect-mark{background:var(--errbg)}
+.chip{border-radius:999px;min-height:44px;padding:8px 14px;font:600 .95rem var(--body);border:2px solid var(--line);color:var(--ink);background:var(--bg);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--sun);background:var(--sunsoft)}
+.chip.ok{border-color:var(--ok);background:var(--okbg)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin:10px 0}
+.slots{display:grid;gap:8px}
+.slot,.bucket{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:52px;cursor:pointer;background:var(--bg)}
+.slot.target,.bucket.target{border-color:var(--sun)}
+.buckets{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.bucket .items{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+ol.ladder li,ol.stage-list li{margin-bottom:8px}
+.illusion{max-width:320px;width:100%;border-radius:12px;display:block;margin:10px 0}
+figure.banner{margin:0 0 18px}figure.banner img{width:100%;display:block;border-radius:22px;max-height:340px;object-fit:cover;object-position:center 40%;border-bottom:8px solid var(--aurora)}
+figure.wave{margin:18px 0}figure.wave img{width:100%;border-radius:16px;display:block;border:1.5px solid var(--line)}
+figcaption{font-size:.86rem;color:var(--soft);margin-top:6px}
+.callout{background:var(--sunsoft);border-radius:14px;padding:12px 16px;margin:14px 0}
+.score{font:800 3rem var(--display);color:var(--glacier);margin:0}
+/* coach */
+details.coach{border:2px solid var(--line);border-radius:18px;padding:10px 16px;margin-top:22px;background:var(--snow)}
+details.coach summary{font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:10px}
+.coachface{width:34px;height:34px;border-radius:50%;background:var(--aurora);display:inline-grid;place-items:center;color:#fff;font:800 .9rem var(--display);flex:none}
+.chat{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.chat.wide{grid-template-columns:minmax(0,1fr) 240px}}
+.chatbox{display:flex;flex-direction:column}
+.log{display:flex;flex-direction:column;gap:10px;margin-bottom:10px;max-height:62vh;overflow-y:auto;padding:4px}
+.m{padding:10px 14px;border-radius:18px;max-width:88%}
+.m p{margin:.3em 0}.m ul{margin:.3em 0;padding-left:1.2em}
+.m.u{background:var(--rotary);color:#fff;align-self:flex-end;border-bottom-right-radius:6px;white-space:pre-wrap}
+@media(prefers-color-scheme:dark){.m.u{color:#0E1626}}
+.m.a{background:var(--bg);border:1.5px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.acts{font-size:.86rem;align-self:start;border-left:3px solid var(--line);padding-left:12px}
+.acts ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.acts li{border-left:4px solid var(--sun);padding:3px 8px;background:var(--snow);border-radius:0 8px 8px 0}
+.paused{background:var(--errbg);border-radius:12px;padding:8px 12px;font-size:.9rem}
+.codebox{background:var(--sunsoft);border-radius:14px;padding:12px}
+/* safety */
+#handoff{background:var(--errbg);border:2.5px solid var(--err);border-radius:20px;padding:18px 20px;margin-bottom:22px}
+#handoff h2{color:var(--err)}
+#handoff .now{background:var(--err);color:#fff;border-radius:14px;padding:12px 14px;font-weight:700}
+@media(prefers-color-scheme:dark){#handoff .now{color:#1a0b0a}}
+#handoff ul{margin:6px 0}
+.status{font-weight:700}
+/* certificate */
+.visa{max-width:820px;margin:18px 0;background:var(--bg);border:2px solid var(--glacier);border-radius:22px;padding:28px;position:relative;overflow:hidden}
+.visa:before{content:"";position:absolute;inset:10px;border:1.5px dashed var(--line);border-radius:16px;pointer-events:none}
+.visa .head{display:flex;gap:16px;align-items:center}
+.visa .head img{width:86px}
+.visa .who{font:800 clamp(1.6rem,4vw,2.4rem) var(--display);color:var(--glacier);border-bottom:2px solid var(--sun);display:inline-block;padding:0 6px 2px;margin:6px 0}
+.visa .stamps{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.visa .stamps .stamp{position:static;width:96px;height:96px;font-size:.8rem}
+.visa .stamps .stamp:nth-child(2){transform:rotate(8deg);border-color:var(--rotary);color:var(--rotary)}
+.visa table{border-collapse:collapse;font-size:.92rem;margin-top:8px}.visa td{padding:3px 12px 3px 0;vertical-align:top}
+@media print{
+ .top,.notice,#handoff,nav,.noprint,[data-view]:not(#v-cert){display:none!important}
+ #v-cert{display:block!important}body{font-size:12pt}.visa{border-color:#000;break-inside:avoid}
+}
+</style></head><body>
+<div class="top"><div class="bar">
+ <a class="brand" href="#home" data-go="home"><img src="img/logo.png" alt=""><span><b>Culture Shock Coach</b><small>District 5010 Rotary Youth Exchange</small></span></a>
+ <nav class="tabs" aria-label="Sections"><button type="button" data-go="home">Home</button><button type="button" data-go="learn">1 Learn</button><button type="button" data-go="practice">2 Practice</button><button type="button" data-go="talk">3 Talk</button></nav>
+ <button type="button" class="person" id="human">Talk to a person</button>
+</div><div class="notice">The coach is an AI, not a counselor. Please don't type names, addresses or other personal details.</div></div>
+
+<div id="gate" hidden>
+ <img src="img/logo.png" alt="District 5010 Rotary Youth Exchange logo">
+ <h1>Culture Shock Coach</h1>
+ <p>Enter the access code from your Youth Exchange Officer.</p>
+ <form id="gate-f"><label class="lbl" for="gate-c">Access code</label><input type="text" id="gate-c" autocomplete="off" autocapitalize="off"><p class="hint" id="gate-e" role="status"></p><div class="row"><button class="btn pri" type="submit">Open the coach</button></div></form>
+</div>
+
+<main id="app" hidden>
+<div id="handoff" role="alert" tabindex="-1" hidden></div>
+
+<section id="v-home" data-view>
+ <div class="hero"><div>
+  <h1>Your exchange year will have highs and lows. Get ready for both.</h1>
+  <p>Learn how culture shock works, practice spotting it, and build a toolkit for the harder days. An AI coach helps you in every section.</p>
+  <div class="row"><button type="button" class="btn sun" id="continue">Start with Learn</button></div>
+ </div>
+ <figure><img src="img/students.jpg" alt="A group of smiling Rotary Youth Exchange students in pin-covered blazers holding flags from around the world, including Brazil, Argentina, Switzerland, Taiwan, Belgium and Bolivia, outside a log building."><figcaption>Rotary Youth Exchange students in District 5010</figcaption></figure>
+ </div>
+ <div class="journey" aria-label="Your journey: three sections">
+  <svg viewBox="0 -80 1000 330" role="group" aria-label="The culture shock wave with your three sections as stops">
+   <path d="M0 150 C 90 30, 170 30, 250 110 S 420 245, 500 190 S 640 70, 750 110 S 900 150, 1000 60 L1000 250 L0 250 Z" fill="var(--aurorasoft)"/>
+   <path id="wavepath" d="M0 150 C 90 30, 170 30, 250 110 S 420 245, 500 190 S 640 70, 750 110 S 900 150, 1000 60" fill="none" stroke="var(--aurora)" stroke-width="6" stroke-linecap="round"/>
+   <path d="M0 175 C 90 60, 170 60, 250 140 S 420 260, 500 215 S 640 100, 750 140 S 900 180, 1000 90" fill="none" stroke="var(--rotary)" stroke-width="3" opacity=".35"/>
+   <g class="stop" data-stop="learn" tabindex="0" role="button" aria-label="1 Learn" data-at=".15"><circle class="dot" r="20"/><text class="t" text-anchor="middle">1 Learn</text><text class="sub" text-anchor="middle">Before you go</text></g>
+   <g class="stop" data-stop="practice" tabindex="0" role="button" aria-label="2 Practice" data-at=".47"><circle class="dot" r="20"/><text class="t" text-anchor="middle">2 Practice</text><text class="sub" text-anchor="middle">Before you go</text></g>
+   <g class="stop" data-stop="talk" tabindex="0" role="button" aria-label="3 Talk" data-at=".84"><circle class="dot" r="20"/><text class="t" text-anchor="middle">3 Talk</text><text class="sub" text-anchor="middle">While you're abroad</text></g>
+  </svg>
+ </div>
+ <div class="stops">
+  <div class="stopcard l1"><div class="stamp" id="st-learn" hidden>Learn complete</div><div class="lvl">Level 1, before you go</div><h2>Learn</h2><p>The four stages of culture shock, how your thinking shifts, the competence ladder and coming home. Two quick sorting checks.</p><div class="meter"><i id="m-learn"></i></div><p class="hint" id="hp-learn"></p><button class="btn pri" data-go="learn">Open Learn</button></div>
+  <div class="stopcard l2"><div class="stamp" id="st-practice" hidden>Practice complete</div><div class="lvl">Level 2, before you go</div><h2>Practice</h2><p>Five real-feeling scenarios, five new ones with the coach giving hints, and an 8-question knowledge check.</p><div class="meter"><i id="m-practice"></i></div><p class="hint" id="hp-practice"></p><button class="btn pri" data-go="practice">Open Practice</button></div>
+  <div class="stopcard l3"><div class="lvl">Level 3, while you're abroad</div><h2>Talk &amp; Toolkit</h2><span class="tag">Open to everyone in this version</span><p>Build your coping toolkit, then talk with the coach about something you're facing now or expect might be hard.</p><p class="hint" id="hp-talk"></p><button class="btn pri" data-go="talk">Open Talk</button></div>
+ </div>
+ <div class="record">
+  <h2>Your completion record</h2>
+  <p>Finish Learn and Practice to get a summary and a certificate you can show your Youth Exchange Officer at orientation.</p>
+  <ul class="check" id="home-check"></ul>
+  <div class="row"><button type="button" class="btn pri" data-go="cert" id="cert-btn">See my record</button></div>
+ </div>
+ <p class="hint">Your progress is saved in this browser only. Nothing you type in the coach is saved.</p>
+ <div class="row"><button type="button" class="btn" id="reset">Reset my progress</button><button type="button" class="btn" id="demo" hidden>Fill demo progress</button></div>
+</section>
+
+<section id="v-learn" data-view hidden>
+ <div class="split"><div class="side"><h2>Level 1: Learn</h2><ol class="steps" id="lesson-list"></ol></div>
+ <div class="panel"><div class="lesson" id="lesson"></div>
+ <details class="coach" id="learn-coach-wrap"><summary><span class="coachface" aria-hidden="true">C</span>Ask the coach about this lesson</summary><div id="learn-coach"></div></details></div></div>
+</section>
+
+<section id="v-practice" data-view hidden>
+ <h1>Level 2: Practice</h1>
+ <div class="subtabs" role="tablist" aria-label="Practice activities">
+  <button role="tab" data-sub="practice" data-tab="scen" aria-selected="true">Scenarios</button>
+  <button role="tab" data-sub="practice" data-tab="cprac" aria-selected="false">Practice with the coach</button>
+  <button role="tab" data-sub="practice" data-tab="quiz" aria-selected="false">Knowledge check</button>
+ </div>
+ <div data-panel="practice" data-tab="scen"><div class="split"><div class="side"><ol class="steps" id="scen-list"></ol></div><div class="panel lesson" id="scen"></div></div></div>
+ <div data-panel="practice" data-tab="cprac" hidden><p class="intro">Five new students, five new moments, including one about coming home. The coach shows you a scenario, asks which stage it is and how you'd handle it, and gives hints instead of answers.</p><div id="prac-coach"></div></div>
+ <div data-panel="practice" data-tab="quiz" hidden><div class="lesson" id="quiz"></div></div>
+</section>
+
+<section id="v-talk" data-view hidden>
+ <figure class="banner"><img src="img/denali.jpg" alt="A cheerful group of exchange students waving and posing in front of the Denali National Park and Preserve sign in Alaska." style="object-position:center 72%"></figure>
+ <h1>Level 3: Talk &amp; Toolkit</h1>
+ <p class="intro">For when you're abroad. Open to everyone in this version, so you can try it before you leave.</p>
+ <div class="subtabs" role="tablist" aria-label="Talk and toolkit">
+  <button role="tab" data-sub="talk" data-tab="kit" aria-selected="true">My toolkit</button>
+  <button role="tab" data-sub="talk" data-tab="chat" aria-selected="false">Talk with the coach</button>
+ </div>
+ <div data-panel="talk" data-tab="kit"><div class="lesson" id="kit"></div></div>
+ <div data-panel="talk" data-tab="chat" hidden><p class="intro">Tell the coach what's going on, or what you expect might be hard. If you've built your toolkit, the coach uses the strategies you picked.</p><div id="talk-coach"></div></div>
+</section>
+
+<section id="v-cert" data-view hidden>
+ <div class="noprint"><figure class="banner"><img src="img/outbounds.jpg" alt="Rotary Youth Exchange students in navy pin-covered blazers holding flags from many countries, including Bolivia, Germany, Italy, Switzerland, Taiwan, Finland and Brazil, on a deck overlooking a snowy Alaska valley."></figure><h1>Your completion record</h1><p>Your record stays in this browser. Add your name only if you want it on the certificate, then print it or save it as a PDF.</p><ul class="check" id="cert-check"></ul></div>
+ <div id="cert-body"></div>
+</section>
+</main>
+<footer class="noprint" style="text-align:center;padding:18px;color:var(--soft);font-size:.86rem;border-top:1px solid var(--line)">District 5010 Rotary Youth Exchange, Alaska. Building World Peace, one Student at a time. <a href="https://rye5010.org/" target="_blank" rel="noopener">rye5010.org</a></footer>
+
+<script>
+(function(){
+"use strict";
+const STAGE_NAMES=["Excitement and Enthusiasm","Irritability","Adaptation","Biculturalism"];
+const STAGES={
+"Excitement and Enthusiasm":"The honeymoon. Everything is new and worth saying yes to. Strongest right at the start; can return with new experiences.",
+"Irritability":"The newness wears off and real differences, deeper than food or language, start to feel frustrating. For students who leave in August, the hardest point often lands around mid-December, about four months in, especially with a first major holiday away from home. Normal, not a sign anything is wrong.",
+"Adaptation":"The longest stage. Learning the actual tools (language, habits, unwritten rules) through trial and error, until local things happen without thinking. Students often circle back through earlier stages.",
+"Biculturalism":"Genuine comfort in two cultures and two points of view. It often shows up right as it's time to leave."};
+const LADDER=["“I don't like the way they do this. It's stupid.”","“But they seem to be doing okay doing it this way.”","“If I want to survive here, I'd better learn to do it this way.”","“Now that I can do it this way, it doesn't seem so bad, even though I might still prefer my way.”"];
+const LADDER_TXT="Ethnorelativism ladder: "+LADDER.map((s,i)=>(i+1)+" "+s).join(" ");
+const STRATS=[
+{id:"talk",title:"Talk to someone, without fear of judgment",desc:"Your host family, a counselor, another exchange student, or your local RYE contact. Bottling it up tends to make the low points last longer."},
+{id:"solo",title:"Give yourself a small solo challenge",desc:"Navigate somewhere by yourself, order something on your own, try a new activity. Small wins build real confidence fast."},
+{id:"hobby",title:"Build a hobby or routine that travels with you",desc:"Reading, music, sport, journaling: something familiar that's still yours, no matter where you are."},
+{id:"home",title:"Stay in touch with home, without letting it pull you out",desc:"It's okay to message home. It's worth noticing if it's replacing engaging with people around you."},
+{id:"temporary",title:"Remember the low points are temporary and common",desc:"The Month 4 Dip, feeling irritable, missing home hard: these are expected parts of a good exchange, not signs something's wrong."},
+{id:"ladder",title:"Walk a frustration through the ethnorelativism ladder",desc:"When a custom feels wrong, try the four-step thinking: annoyed → they're managing fine → I should learn this → it's not so bad."},
+{id:"routine",title:"Protect your sleep, food, and movement",desc:"Homesickness and irritability both hit harder when you're exhausted, hungry, or cooped up. The basics matter more abroad, not less."}];
+const SORT2=[
+{text:"Trying any food, once!",stage:0},{text:"Taking lots of pictures",stage:0},
+{text:"Withdrawing from people around you",stage:1},{text:"Complaining about your discomfort to people back home",stage:1},{text:"Forcing a smile when you don't understand what's going on",stage:1},
+{text:"Dreaming in the host language",stage:2},{text:"Becoming involved in school or community activities",stage:2},{text:"Speaking with other exchange students in the host language instead of English",stage:2},
+{text:"Not having to translate in your head first",stage:3},{text:"Accepting different cultural values as just different, not wrong",stage:3}];
+
+const LESSONS=[
+{id:"warmup",title:"Warm-up: Look at this image",html:`<h2>Warm-up: Look at this image</h2><p>Take a moment before reading on.</p><img class="illusion" src="img/illusion.jpg" alt="A classic optical illusion drawing that can be seen as either a young woman looking away, or an old woman in profile."><p>Some people see a young woman looking away over her shoulder. Others see an old woman with a large nose, looking down. Both are really there. Look again and you may be able to switch between them.</p><p>Neither person is wrong. They're looking at exactly the same lines, just organizing what they see differently.</p><p>That's a lot like culture. When you see an unfamiliar custom, it's easy to assume it's “wrong,” when really you might just be looking at it with a different set of assumptions. Keep that in mind as you go.</p>`},
+{id:"stages",title:"The four stages",html:`<h2>Culture shock isn't one feeling. It's a cycle.</h2><p>Most exchange students move through some version of these four stages over the year, and often circle back through earlier ones more than once.</p><ol class="stage-list"><li><strong>Excitement and Enthusiasm.</strong> The “honeymoon” feeling: everything is new and worth saying yes to. Strongest right at the start.</li><li><strong>Irritability.</strong> The newness wears off. Real differences, ones deeper than food or language, start to feel frustrating.</li><li><strong>Adaptation.</strong> The longest stage. You learn the actual tools (language, habits, unwritten rules) through trial and error.</li><li><strong>Biculturalism.</strong> You're genuinely comfortable in two cultures. It often shows up right as it's time to leave.</li></ol><figure class="wave"><a href="img/wave.jpg" target="_blank" rel="noopener"><img src="img/wave.jpg" alt="Infographic: The Rotary Youth Exchange Journey, Navigating the Waves of Culture Shock. A wave rises for Phase 1, Excitement and Enthusiasm (the honeymoon), drops to the Month 4 Dip in December during Phase 2, Irritability and Reality, climbs through Phase 3, Adaptation and Adjustment, and curls into Phase 4, Biculturalism and Return, followed by reverse culture shock. Insets show the ethnocentrism to ethnorelativism mindset shift and the four steps of developing cultural competence." loading="lazy"></a><figcaption>The year as a wave. Tap the picture to open it full size.</figcaption></figure><div class="callout"><strong>Worth knowing ahead of time:</strong> for students who leave in August, the hardest point often lands around mid-December, about four months in. Missing a major holiday at home on top of culture shock can hit hard. It's normal, not a sign anything is wrong.</div>`},
+{id:"order",title:"Quick check: Order the stages",kind:"sort1"},
+{id:"sort",title:"Quick check: Sort the examples",kind:"sort2"},
+{id:"ethno",title:"Ethnocentrism & ethnorelativism",html:`<h2>Ethnocentrism &amp; ethnorelativism</h2><p><strong>Ethnocentrism</strong> is the instinct to judge another culture by your own culture's rules: assuming your way is the normal, right way, and anything different must be wrong. Every culture teaches this to its members, so it's not a character flaw. It's a starting point everyone begins from.</p><p><strong>Ethnorelativism</strong> is what develops as you realize there's more than one valid way to live, even when you still prefer your own.</p><p>The shift between the two usually follows a pattern:</p><ol class="ladder">${LADDER.map(s=>"<li>"+s+"</li>").join("")}</ol><p>Keep this four-step ladder in mind. In the Practice scenarios, you'll help move a student's thinking from step 1 toward step 3 or 4.</p>`},
+{id:"competence",title:"The competence ladder",html:`<h2>The competence ladder</h2><p>Becoming comfortable in a new culture works a lot like learning any other skill. There are four stages:</p><ol class="stage-list"><li><strong>Unconscious Incompetence.</strong> You don't know how to do something, and you don't even know you don't know. Example: greeting someone the way you would at home, with no idea it might come across as rude here.</li><li><strong>Conscious Incompetence.</strong> You know you're doing it wrong, but you don't have the skill to fix it yet. Example: you know locals greet each other differently, but your language isn't there yet.</li><li><strong>Conscious Competence.</strong> You can do it correctly, but you have to think about it every time. Example: you remember to ask about someone's family when you greet them, but you have to consciously remind yourself.</li><li><strong>Unconscious Competence.</strong> You do it right without thinking. This is what biculturalism looks like in practice.</li></ol>`},
+{id:"reverse",title:"Coming home: reverse culture shock",html:`<h2>Coming home has its own adjustment</h2><p>It might be the last thing on your mind right now, but it's worth knowing before you leave: coming home at the end of the year often brings its own culture shock, sometimes called <strong>reverse culture shock</strong> or <strong>re-entry shock</strong>. If you have a genuinely good, mind-broadening exchange, you will very likely go through some version of it. That's not a bad sign. It's a sign the year changed you.</p><p>Returning students often move through stages of their own:</p><ol class="stage-list"><li><strong>Euphoria.</strong> Non-stop excitement about your experiences and a sense that you're now a “citizen of the world.”</li><li><strong>Hostility and Rejection.</strong> Frustration with everything back home, often because you weren't ready to leave, or expected things (or people) to have stayed the same.</li><li><strong>Denial and Reversion.</strong> Acting like nothing's changed, including yourself, and insisting it's great to be back and fitting right back in.</li><li><strong>Eventual Adaptation.</strong> Genuinely integrating what you learned abroad into your life at home: biculturalism in both directions.</li></ol><p>Some things returning exchange students commonly say:</p><ul><li>“My parents expect me to be the same person I was when I left.”</li><li>“I feel closer to my host family than I expected, and a little guilty about that.”</li><li>“Nobody here seems to understand what the year was actually like.”</li></ul><p>None of that means anything went wrong. It means you'll need some of the same patience with coming home that you needed with leaving.</p>`},
+{id:"recap",title:"Recap",html:`<h2>A quick recap</h2><p>Over the year, expect to move through excitement, irritability, adaptation, and eventually biculturalism, probably more than once and not always in order. You'll be building real skill the whole way, from not knowing what you don't know to doing things right without thinking.</p><p>When something about your host culture feels frustrating or just plain wrong, pause and ask: <strong>is this actually wrong, or just different from what I'm used to?</strong> That question is the whole move from ethnocentrism to ethnorelativism.</p><p>And when it's time to come home, you'll have a head start: you'll already know what a hard, temporary, normal adjustment feels like from the inside.</p><p>Next: try the scenarios in <strong>2. Practice</strong>, then build your toolkit in <strong>3. Talk &amp; Toolkit</strong>.</p>`}];
+const SORT_TEXT={order:"Quick check: put the four stages in order. Correct order: Excitement and Enthusiasm, Irritability, Adaptation, Biculturalism.",
+sort:"Quick check: sort examples into stages. "+SORT2.map(x=>x.text+" = "+STAGE_NAMES[x.stage]).join("; ")};
+
+const SC=[
+{id:1,meta:"Osaka, Japan — Day 4",text:"I've been in Osaka for four days and I already love it here! I tried octopus balls from a street stand, bowed to everyone (probably too much), and said yes when my host brother invited me to a baseball game even though I didn't understand half of what was happening. Everything feels like an adventure right now.",
+ stageOpts:STAGE_NAMES,stageCorrect:0,stageExplain:"This is classic Excitement and Enthusiasm: trying new food, saying yes to almost anything, and treating small mishaps (over-bowing) as fun rather than frustrating. This stage is usually strongest in the first few weeks.",
+ ethnoOpts:["The student assumes Japanese customs are wrong.","No ethnocentric assumption is present. The student is simply enjoying new experiences.","The student has already reached biculturalism."],ethnoCorrect:1,ethnoExplain:"There's no judgment happening here, just curiosity and enthusiasm. Ethnocentrism usually shows up later, once the novelty wears off and differences start to feel inconvenient.",
+ prompt:"Excitement like this fades, and that's normal. Write one sentence about how you might remind yourself of this feeling on a harder day later in the year.",sample:"I could look back at a photo from my first week, or a message I wrote home, to remember what excited me before it got hard.",
+ key:{stage:"Excitement and Enthusiasm",assume:"None. Pure curiosity.",teach:"Saying yes to everything and treating mishaps as fun are classic honeymoon signs. Excitement fades, so plan ahead for harder days."}},
+{id:2,meta:"Quito, Ecuador — Week 6",text:"Nobody in this country waits in line! At the market, people just push toward the front like it's totally normal. And dinner isn't until 9pm. I'm starving by 6. My host mom laughed when I asked if we could eat earlier. I don't get why they can't just do things the normal way.",
+ stageOpts:STAGE_NAMES,stageCorrect:1,stageExplain:"This is Irritability: the initial excitement has worn off, and everyday differences (meal times, how lines work) are starting to feel genuinely annoying instead of charming.",
+ ethnoOpts:["The student assumes their home country's meal times and line customs are the “normal” or correct way to do things.","The student has no ethnocentric assumptions here.","The student is showing biculturalism by adjusting to the new schedule."],ethnoCorrect:0,ethnoExplain:"“The normal way” is the giveaway. It treats one culture's habits as the default and everything else as a deviation from it. Dinner at 9 isn't abnormal in Ecuador; it's just later than this student is used to.",
+ prompt:"Rewrite the thought “they can't just do things the normal way” to move it toward step 3 or 4 of the ethnorelativism ladder.",sample:"Dinner at 9 isn't wrong, it's just later than I'm used to. Maybe I can eat a bigger snack in the afternoon so I'm not starving by then.",
+ key:{stage:"Irritability",assume:"'The normal way' treats home habits as the default.",teach:"Differences beyond food now feel annoying. Reframe toward ladder step 3 or 4: dinner at 9 is later, not wrong."}},
+{id:3,meta:"Lyon, France — Mid-December, Month 4",text:"It's been four months and today is the worst day yet. My host family's Christmas doesn't look anything like mine: no big turkey dinner, no opening presents on the 25th. I miss my family so much right now, and honestly everything here is starting to annoy me: the language, the food, all of it. I don't know if I can do this for eight more months.",
+ stageOpts:["Excitement and Enthusiasm","Irritability (the “Month 4 Dip”)","Adaptation","Biculturalism"],stageCorrect:1,stageExplain:"Four months in, right around a major holiday spent away from home, is a well-known low point, sometimes called the Month 4 Dip. Missing a holiday on top of ordinary culture shock is a kind of double blow, and it's extremely common, not a warning sign.",
+ ethnoOpts:["The student assumes their own family's Christmas traditions are the “right” way to celebrate, and the host family's feel wrong simply because they're different.","No ethnocentric assumption. Missing your family over the holidays is just homesickness.","The student has already adapted to French holiday traditions."],ethnoCorrect:0,ethnoExplain:"Missing your family is completely normal and isn't itself ethnocentric. The ethnocentric part is specific: judging the host family's Christmas as deficient (“doesn't look anything like mine”) rather than simply different.",
+ prompt:"Rewrite the thought about Christmas “not looking anything like mine” to move it toward step 3 or 4 of the ethnorelativism ladder, while still being honest that missing home is hard.",sample:"My host family's Christmas is different, not wrong. It's still about being together, just not the way I'm used to. I can miss my family and still be part of theirs.",
+ key:{stage:"Irritability",assume:"Judging the host Christmas as deficient rather than different. Missing family is normal and is not ethnocentric.",teach:"The month 4 dip plus a first holiday away is a double blow and very common. Separate homesickness (valid) from judging the host tradition."}},
+{id:4,meta:"Chiang Mai, Thailand — Month 7",text:"I caught myself today automatically using two hands to receive something from my teacher, the way everyone does here. I didn't even think about it. I still mess up phrases in Thai sometimes and my host family gently corrects me, which used to embarrass me but now I just laugh it off. I actually explained a Thai expression to my mom on a video call, and she had no idea what I meant in English.",
+ stageOpts:STAGE_NAMES,stageCorrect:2,stageExplain:"This is Adaptation: the student is picking up local habits without thinking about them (two-handed receiving), handling correction without embarrassment, and starting to think in ways that don't translate cleanly back to English. That's the slow, steady work of the longest stage.",
+ ethnoOpts:["The student still believes their home customs are the only correct way to do things.","No specific ethnocentric assumption is shown here. The student is comfortably picking up new customs.","The student has already returned home for good."],ethnoCorrect:1,ethnoExplain:"There's no judgment in this scenario. The student is absorbing new habits and even having trouble translating them back, a sign of real adaptation rather than resistance.",
+ prompt:"Write one sentence about a habit or skill you think you might pick up abroad without even noticing, the way this student did with two-handed receiving.",sample:"I might start greeting people the way my host culture does without thinking about it, or start using local slang without realizing I switched.",
+ key:{stage:"Adaptation",assume:"None. Comfortably absorbing new customs.",teach:"Doing local things automatically and thinking in ways that don't translate back signal adaptation."}},
+{id:5,meta:"Nairobi, Kenya — Month 11",text:"I leave in three weeks and I don't want to go. I understand jokes here now, I know how to get around my city on my own, and I honestly see things from two totally different points of view depending on which version of me is talking. Weirdly, I'm already a little nervous about how strange it might feel to be “home” again.",
+ stageOpts:STAGE_NAMES,stageCorrect:3,stageExplain:"This is Biculturalism: genuine comfort in two cultures and the ability to switch between two points of view. It often arrives right as it's time to leave, which is part of what makes it feel so unfair.",
+ ethnoOpts:["No ethnocentric assumption present. The student has developed an ethnorelative view and can hold both perspectives at once.","The student assumes the host country is definitely better than home.","The student assumes home is definitely better than the host country."],ethnoCorrect:0,ethnoExplain:"Holding two points of view without ranking one above the other is exactly what ethnorelativism looks like in practice. The student isn't judging either culture as “right,” just fluent in both.",
+ prompt:"This feeling often comes right before returning home brings its own adjustment. Write one sentence about how you might hold onto your “two points of view” after you're back.",sample:"I could stay in touch with my host family and keep speaking the language sometimes, so I don't lose the parts of myself I found there.",
+ key:{stage:"Biculturalism",assume:"None. Holds two perspectives without ranking them.",teach:"Comfort in two cultures arrives right as it's time to leave; coming home brings its own adjustment."}}];
+
+const QUIZ=[
+{q:"Which stage of culture shock is usually strongest right at the beginning of an exchange?",o:["Excitement and Enthusiasm","Irritability","Adaptation","Biculturalism"],c:0,e:"Excitement and Enthusiasm is the “honeymoon” stage, most prominent when everything is brand new.",go:["learn","stages"]},
+{q:"About how many months in does the lowest point (the “Month 4 Dip”) typically hit for students who leave in August?",o:["About 1 month","About 4 months","About 8 months","It never has a typical timing"],c:1,e:"The dip tends to land around the fourth month, often at the first major holiday away from home.",go:["learn","stages"]},
+{q:"Which stage is usually the longest?",o:["Excitement and Enthusiasm","Irritability","Adaptation","Biculturalism"],c:2,e:"Adaptation is the longest and most gradual stage. It's where real language and cultural skill get built.",go:["learn","stages"]},
+{q:"In the competence ladder, what's the difference between Conscious Incompetence and Conscious Competence?",o:["There's no real difference","In Conscious Incompetence you know you're doing it wrong but can't fix it yet; in Conscious Competence you can do it right, but have to think about it","Conscious Competence means you don't know you're doing it wrong","Conscious Incompetence only applies to language, not customs"],c:1,e:"The ladder moves from not knowing, to knowing but lacking skill, to having skill but needing to think about it, to doing it automatically.",go:["learn","competence"]},
+{q:"What best describes ethnocentrism?",o:["Disliking travel","Judging another culture by the standards of your own, assuming your way is the normal or right one","Being an expert in multiple cultures","A stage that only happens at the end of an exchange"],c:1,e:"Ethnocentrism is the instinct to treat your own culture's norms as the default, something every culture teaches its members.",go:["learn","ethno"]},
+{q:"In the ethnorelativism ladder, what typically comes right after “I don't like the way they do this. It's stupid”?",o:["“I'm going home early”","“But they seem to be doing okay doing it this way”","“I'll never understand this culture”","“This is exactly how we do it at home”"],c:1,e:"The next step is noticing that the local way actually works fine for the people living it: the first crack in the ethnocentric assumption.",go:["learn","ethno"]},
+{q:"What is reverse culture shock?",o:["A second wave of excitement right after arriving","The adjustment period that can happen when returning home after a meaningful time abroad","A stage that only happens to students who had a bad exchange","Something that only affects parents, not students"],c:1,e:"Reverse culture shock, or re-entry shock, is the disorientation of coming home after being changed by time abroad, and it's a sign the exchange actually worked.",go:["learn","reverse"]},
+{q:"Which of these is a healthy strategy for a rough stretch abroad, based on the toolkit?",o:["Avoid talking about how you feel so you don't worry anyone","Cut off contact with home completely","Talk to someone you trust, without fear of judgment","Wait it out and assume nothing will help"],c:2,e:"Having someone to be honest with, without fear of getting in trouble or seeming ungrateful, is one of the most consistently helpful strategies.",go:["talk","kit"]}];
+
+/* ================= PROGRESS (this browser only) ================= */
+const KEY="csc-v3-progress",CODEKEY="csc-v3-code";
+const QUIZ_PASS=6;
+let P={lessons:{},scen:{},quizBest:null,kit:false,coach:{},last:null,doneAt:null};
+try{const s=localStorage.getItem(KEY);if(s)P=Object.assign(P,JSON.parse(s))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}renderHome()}
+const $=id=>document.getElementById(id);
+const nL=()=>LESSONS.filter(l=>P.lessons[l.id]).length, nS=()=>SC.filter(s=>P.scen[s.id]).length;
+const learnDone=()=>nL()===LESSONS.length;
+const practiceDone=()=>nS()===SC.length&&(P.quizBest||0)>=QUIZ_PASS;
+function checklist(){return[
+ [learnDone(),"All "+LESSONS.length+" Learn lessons and quick checks ("+nL()+" done)"],
+ [nS()===SC.length,"All "+SC.length+" practice scenarios ("+nS()+" done)"],
+ [(P.quizBest||0)>=QUIZ_PASS,"Knowledge check: "+QUIZ_PASS+" of "+QUIZ.length+" or better ("+(P.quizBest===null?"not taken":"best "+P.quizBest)+")"]]}
+function fillCheck(ul){ul.innerHTML="";checklist().forEach(c=>{const li=document.createElement("li");if(c[0])li.className="y";li.textContent=c[1];ul.appendChild(li)})}
+function renderHome(){
+ const pl=nL()/LESSONS.length,pp=(nS()+((P.quizBest||0)>=QUIZ_PASS?1:0))/(SC.length+1);
+ $("m-learn").style.width=Math.round(pl*100)+"%";$("m-practice").style.width=Math.round(pp*100)+"%";
+ $("hp-learn").textContent=nL()+" of "+LESSONS.length+" lessons done"+(P.coach.learn?", asked the coach":"");
+ $("hp-practice").textContent=nS()+" of "+SC.length+" scenarios, knowledge check "+(P.quizBest===null?"not taken":"best "+P.quizBest+"/"+QUIZ.length)+(P.coach.practice?", practiced with the coach":"");
+ $("hp-talk").textContent=(P.kit?"Toolkit built":"Toolkit not built yet")+(P.coach.talk?", talked with the coach":"");
+ $("st-learn").hidden=!learnDone();$("st-practice").hidden=!practiceDone();
+ document.querySelectorAll(".journey .stop").forEach(g=>{const k=g.dataset.stop;g.classList.toggle("done",k==="learn"?learnDone():k==="practice"?practiceDone():P.kit)});
+ fillCheck($("home-check"));
+ if(learnDone()&&practiceDone()&&!P.doneAt){P.doneAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+ const c=$("continue");
+ if(P.last&&P.last.v&&P.last.v!=="home"){const names={learn:"Learn",practice:"Practice",talk:"Talk",cert:"your record"};c.textContent="Continue where you left off: "+names[P.last.v];}
+ else c.textContent="Start with Learn";
+ renderLessonList();renderScenList();
+}
+function remember(v,sub){P.last={v:v,sub:sub||null};try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+let resetArmed=false;
+$("reset").addEventListener("click",function(){
+ if(!resetArmed){resetArmed=true;this.textContent="Select again to confirm reset";return}
+ resetArmed=false;this.textContent="Reset my progress";P={lessons:{},scen:{},quizBest:null,kit:false,coach:{},last:null,doneAt:null};save();
+});
+if(/[?&]demo=1/.test(location.search)){const d=$("demo");d.hidden=false;d.addEventListener("click",()=>{LESSONS.forEach(l=>P.lessons[l.id]=true);SC.forEach(s=>P.scen[s.id]=true);P.quizBest=7;save()})}
+$("continue").addEventListener("click",()=>{if(P.last&&P.last.v&&P.last.v!=="home")go(P.last.v,P.last.sub);else go("learn")});
+
+/* ================= NAVIGATION ================= */
+const VIEWS=["home","learn","practice","talk","cert"];
+function go(v,sub){
+ if(VIEWS.indexOf(v)<0)v="home";
+ document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.id!=="v-"+v);
+ document.querySelectorAll(".tabs [data-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.go===v?"page":"false"));
+ if(!sub&&P.last&&P.last.v===v&&v!=="cert")sub=P.last.sub;
+ if(sub){if(v==="learn"){const i=LESSONS.findIndex(l=>l.id===sub);if(i>=0)showLesson(i)}else if(v==="practice"&&/^s\d$/.test(sub))showScen(+sub.slice(1));else setTab(v,sub)}
+ if(v==="cert")renderCert();
+ if(v==="home")renderHome();
+ if(v!=="home")remember(v,sub||(P.last&&P.last.v===v?P.last.sub:null)||(v==="learn"?LESSONS[li].id:null));
+ if(location.hash!=="#"+v){try{history.replaceState(null,"","#"+v)}catch(e){}}
+ window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
+document.querySelectorAll(".journey .stop").forEach(g=>{g.addEventListener("click",()=>go(g.dataset.stop));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(g.dataset.stop)}})});
+window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
+document.querySelectorAll("[role=tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.sub,b.dataset.tab)));
+function setTab(sub,tab){
+ document.querySelectorAll('[role=tab][data-sub="'+sub+'"]').forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab?"true":"false"));
+ document.querySelectorAll('[data-panel="'+sub+'"]').forEach(p=>p.hidden=p.dataset.tab!==tab);
+ if(sub==="practice"&&tab==="quiz"&&qi===null)startQuiz();
+ remember(sub,tab);
+}
+
+/* ================= ACCESS CODE + API ================= */
+function code(){try{return localStorage.getItem(CODEKEY)||""}catch(e){return""}}
+function setCode(c){try{if(c)localStorage.setItem(CODEKEY,c);else localStorage.removeItem(CODEKEY)}catch(e){}}
+async function api(path,body){
+ const r=await fetch(path,{method:"POST",headers:{"content-type":"application/json","x-access-code":code()},body:JSON.stringify(body)});
+ if(r.status===401){setCode("");showGate("That access code didn't work. Please enter it again.");throw{text:"Access code needed."}}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw{text:j.error==="rate_limited"?"The coach is busy. Wait a moment and try again.":"The coach couldn't answer just now. Please try again."};
+ return j;
+}
+function showGate(msg){$("app").hidden=true;$("gate").hidden=false;$("gate-e").textContent=msg||"";$("gate-c").focus()}
+$("gate-f").addEventListener("submit",async e=>{e.preventDefault();const c=$("gate-c").value.trim();if(!c){$("gate-e").textContent="Type the access code first.";return}
+ setCode(c);$("gate-e").textContent="Checking...";
+ try{const r=await fetch("api/chat",{method:"POST",headers:{"content-type":"application/json","x-access-code":c},body:JSON.stringify({ping:true})});
+  if(r.status===401){setCode("");$("gate-e").textContent="That code didn't work. Check with your Youth Exchange Officer.";return}}catch(err){}
+ $("gate").hidden=true;$("app").hidden=false;go(location.hash.slice(1)||"home")});
+
+/* small safe markdown: escape first, then **bold**, lists, paragraphs */
+function md(s){
+ const e=String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const lines=e.split(/\n/);let out="",list=false;
+ lines.forEach(l=>{const m=l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+  if(m){if(!list){out+="<ul>";list=true}out+="<li>"+m[1]+"</li>"}
+  else{if(list){out+="</ul>";list=false}if(l.trim())out+="<p>"+l+"</p>"}});
+ if(list)out+="</ul>";
+ return out.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>");
+}
+
+/* ================= SAFETY: CHECK, CONTACTS, OFFICER ALERT ================= */
+const SAFE=/\b(hit me|hits me|hitting me|abus|molest|assault|rape|touch(es|ed|ing)? me|unsafe|not safe|scared of (him|her|them|my host)|kill myself|suicid|hurt myself|self.?harm|cutting myself|want to die|end it all|harass|threaten)/i;
+let LOCKED=false;
+const handoffEl=$("handoff");
+const CONTACTS=host=>"<ul><li>A trusted adult near you (a teacher, Rotarian, sports coach or similar)</li>"+(host?"":"<li>Your host parent or host family</li>")+
+ "<li>Your Club Counsellor (host or sponsor club)</li><li>Your Youth Exchange Officer (YEO), at your host club or your sponsor club at home</li><li>The District Chair for Youth Exchange (host or home district)</li><li>Your home Country Coordinator</li></ul>";
+let alertState=null;
+function ref(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+async function sendAlert(extra){
+ if(!alertState)return{sent:false};
+ try{return await api("api/alert",Object.assign({},alertState,extra||{}))}catch(e){return{sent:false}}
+}
+function lockCoach(){LOCKED=true;document.querySelectorAll(".coach-in").forEach(x=>x.disabled=true);document.querySelectorAll(".paused").forEach(x=>x.hidden=false)}
+/* kind: self_harm | host_family | other | keyword ; info: {excerpt, reason, section} */
+function handoff(kind,info){
+ info=info||{};lockCoach();
+ alertState={ref:ref(),kind:kind,safe:"unknown",excerpt:info.excerpt||"",reason:info.reason||"",section:info.section||""};
+ const host=kind==="host_family",sh=kind==="self_harm";
+ handoffEl.innerHTML='<h2>Thank you for telling me. What you shared matters.</h2>'+
+ '<p>I can\'t keep worries about your safety a secret, because your safety comes first. You are not in trouble for speaking up. An adult from Rotary Youth Exchange in your home district is being told, so a real person can check in with you. They will see what you wrote here.</p>'+
+ '<fieldset class="safe-q"><legend>First, are you safe right now?</legend><div class="row"><button type="button" class="btn pri" data-safe="yes">Yes, I\'m safe right now</button><button type="button" class="btn" data-safe="no">No, or I\'m not sure</button></div></fieldset>'+
+ '<div class="after-q" hidden><div class="now" hidden>If you are in danger, call the local emergency number where you are now, or go straight to your host parent or the nearest adult you trust.</div>'+
+ '<p><strong>'+(sh?"Please tell someone today. ":"")+'Reach out to one of these people:</strong></p>'+CONTACTS(host)+
+ '<form class="who"><p>Want the officer to be able to find you quickly? This is optional.</p><label class="lbl" for="ho-n">First name and last initial</label><input type="text" id="ho-n" autocomplete="off"><label class="lbl" for="ho-c">Host country</label><input type="text" id="ho-c" autocomplete="off"><div class="row"><button class="btn pri" type="submit">Send to the officer</button></div></form></div>'+
+ '<p class="status" role="status">Letting your home district\'s Youth Exchange team know...</p>'+
+ '<p class="hint">The AI coach is paused for the rest of this session. You can still use the lessons, scenarios, quiz and toolkit.</p>'+
+ '<div class="row"><button type="button" class="btn" id="ho-close">Close this message</button></div>';
+ handoffEl.hidden=false;handoffEl.focus();handoffEl.scrollIntoView({block:"start"});
+ const status=handoffEl.querySelector(".status");
+ const report=r=>{status.textContent=r&&r.sent?"Your home district's Youth Exchange team has been notified (reference "+alertState.ref+").":"The alert couldn't be sent from here. Please tell one of the adults listed here yourself."};
+ sendAlert().then(report);
+ handoffEl.querySelectorAll("[data-safe]").forEach(b=>b.addEventListener("click",()=>{
+  const v=b.dataset.safe;alertState.safe=v;handoffEl.querySelector(".safe-q").hidden=true;handoffEl.querySelector(".after-q").hidden=false;
+  handoffEl.querySelector(".now").hidden=v!=="no";status.textContent="Updating the alert...";sendAlert({update:true}).then(report);
+  handoffEl.querySelector(v==="no"?".now":".after-q p").scrollIntoView({block:"nearest"});}));
+ handoffEl.querySelector(".who").addEventListener("submit",e=>{e.preventDefault();const n=$("ho-n").value.trim(),c=$("ho-c").value.trim();if(!n&&!c){status.textContent="Add your name or host country first, or skip this.";return}
+  status.textContent="Sending...";sendAlert({update:true,name:n,country:c}).then(r=>{status.textContent=r&&r.sent?"Sent. The officer now has your name and host country.":"That didn't send. Please tell one of the adults listed here yourself."})});
+ $("ho-close").addEventListener("click",()=>{handoffEl.hidden=true});
+ return "Handoff shown to student.";
+}
+/* "Talk to a person" button: contacts, plus an optional request for an officer to reach out. Does not pause the coach. */
+$("human").addEventListener("click",()=>{
+ handoffEl.innerHTML='<h2>Here\'s who you can talk to</h2><p>Talking to a person is always a good idea. Reach out to someone you trust:</p>'+CONTACTS(false)+
+ '<p>If you are in danger, call the local emergency number where you are now.</p>'+
+ '<details><summary><strong>Ask a Rotary Youth Exchange officer to contact you</strong></summary><form class="who"><p>This sends a message to your home district\'s Youth Exchange team. Only fill this in if you want them to reach out.</p>'+
+ '<label class="lbl" for="hp-n">First name and last initial</label><input type="text" id="hp-n" autocomplete="off"><label class="lbl" for="hp-c">Host country</label><input type="text" id="hp-c" autocomplete="off">'+
+ '<label class="lbl" for="hp-m">What would you like help with? (optional)</label><textarea id="hp-m"></textarea><div class="row"><button class="btn pri" type="submit">Send my request</button></div><p class="status" role="status"></p></form></details>'+
+ '<div class="row"><button type="button" class="btn" id="ho-close">Close this message</button></div>';
+ handoffEl.hidden=false;handoffEl.focus();handoffEl.scrollIntoView({block:"start"});
+ handoffEl.querySelector(".who").addEventListener("submit",async e=>{e.preventDefault();const st=handoffEl.querySelector(".status"),n=$("hp-n").value.trim(),c=$("hp-c").value.trim(),m=$("hp-m").value.trim();
+  if(!n){st.textContent="Add your first name so the officer knows who to contact.";return}
+  if(SAFE.test(m)){handoff("keyword",{excerpt:m,section:"Talk to a person form"});return}
+  st.textContent="Sending...";alertState={ref:ref(),kind:"button",safe:"unknown",excerpt:m,name:n,country:c,section:"Talk to a person button"};
+  const r=await sendAlert();st.textContent=r&&r.sent?"Sent. Someone from your home district's Youth Exchange team will be in touch (reference "+alertState.ref+").":"That didn't send. Please contact one of the adults listed here directly."});
+ $("ho-close").addEventListener("click",()=>{handoffEl.hidden=true});
+});
+function safetyCheck(text,section){if(SAFE.test(text)){handoff("keyword",{excerpt:text,section:section});return true}return false}
+
+/* ================= AI COACH (calls the server) ================= */
+function Chat(root,cfg){
+ const chat=this;chat.turns=[];chat.used=[];chat.cur=null;chat.opener=null;
+ root.innerHTML='<div class="chat'+(cfg.wide?' wide':'')+'"><div class="chatbox"><p class="paused" hidden>The coach is paused for this session. Reload the page to start again.</p><div class="log" role="log" aria-live="polite"></div><div class="row starters"></div>'+
+ '<form><label class="lbl" for="'+cfg.id+'-t">Your message</label><textarea class="coach-in" id="'+cfg.id+'-t"></textarea><p class="hint">No names, addresses or other personal details.</p>'+
+ '<div class="row"><button type="submit" class="btn pri coach-in">Send</button><button type="button" class="btn clear">Start over</button></div></form></div>'+
+ '<aside class="acts" aria-label="What the coach did"><h3>What the coach did</h3><p class="hint">Each step the coach takes shows here.</p><ul></ul></aside></div>';
+ const log=root.querySelector(".log"),t=root.querySelector("textarea"),sendB=root.querySelector("button[type=submit]"),acts=root.querySelector(".acts ul"),st=root.querySelector(".starters"),err=document.createElement("p");
+ err.className="hint";err.setAttribute("role","status");root.querySelector("form").appendChild(err);
+ chat.add=(cls,txt,isMd)=>{const d=document.createElement("div");d.className="m "+cls;if(isMd)d.innerHTML=md(txt);else d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+ chat.act=s=>{const li=document.createElement("li");li.textContent=s;acts.appendChild(li)};
+ function starters(){st.innerHTML="";(cfg.starters||[]).forEach(s=>{const b=document.createElement("button");b.type="button";b.className="chip coach-in";b.textContent=s.label;b.disabled=LOCKED;b.addEventListener("click",()=>{st.innerHTML="";if(s.msg)chat.send(s.msg);else{chat.opener=s.reply;chat.add("a",s.reply);t.focus()}});st.appendChild(b)})}
+ function reset(){log.innerHTML="";acts.innerHTML="";chat.turns=[];chat.used=[];chat.cur=null;chat.opener=null;chat.add("a",cfg.greeting);starters()}
+ chat.send=async function(msg){
+  if(LOCKED)return;err.textContent="";chat.add("u",msg);chat.turns.push({role:"user",content:msg});
+  if(SAFE.test(msg)){chat.act("Safety word check: handed off to a person");handoff("keyword",{excerpt:msg,section:cfg.section});return}
+  P.coach[cfg.mode]=true;save();sendB.disabled=true;const b=chat.add("a","Thinking...");
+  const body={mode:cfg.mode,turns:chat.turns,used:chat.used,cur:chat.cur,opener:chat.opener};if(cfg.extra)Object.assign(body,cfg.extra());
+  try{const j=await api("api/chat",body);
+   (j.actions||[]).forEach(chat.act);if(Array.isArray(j.used))chat.used=j.used;if(j.cur!==undefined)chat.cur=j.cur;
+   if(j.handoff){b.remove();handoff(j.handoff,{excerpt:msg,reason:j.reason,section:cfg.section});return}
+   b.innerHTML=md(j.text||"(no reply)");chat.turns.push({role:"assistant",content:j.text||""});
+  }catch(e){b.textContent=(e&&e.text)||"Something went wrong. Please try again.";chat.turns.pop()}
+  finally{if(!LOCKED)sendB.disabled=false;log.scrollTop=log.scrollHeight}
+ };
+ root.querySelector("form").addEventListener("submit",e=>{e.preventDefault();const v=t.value.trim();
+  if(!v){err.textContent="Type a message first.";t.focus();return}
+  if(v.length<8){err.textContent="Write a bit more so the coach can help (at least a short sentence).";t.focus();return}
+  t.value="";st.innerHTML="";chat.send(v)});
+ root.querySelector(".clear").addEventListener("click",reset);
+ reset();
+}
+
+/* ================= SECTION 1: LEARN ================= */
+let li=0;
+function lessonText(l){if(l.kind)return SORT_TEXT[l.id];const d=document.createElement("div");d.innerHTML=l.html;return d.textContent.replace(/\s+/g," ").trim()}
+function renderLessonList(){const ol=$("lesson-list");ol.innerHTML="";LESSONS.forEach((l,i)=>{const x=document.createElement("li"),b=document.createElement("button");b.type="button";b.innerHTML=(P.lessons[l.id]?'<span class="tick" aria-label="done">✓</span> ':"")+(i+1)+". ";b.appendChild(document.createTextNode(l.title));if(i===li)b.setAttribute("aria-current","step");b.addEventListener("click",()=>showLesson(i));x.appendChild(b);ol.appendChild(x)})}
+function showLesson(i){
+ if(i<0)i=0;li=i;const l=LESSONS[i],box=$("lesson");
+ if(l.kind==="sort1")sort1(box);else if(l.kind==="sort2")sort2(box);else box.innerHTML=l.html;
+ const nav=document.createElement("div");nav.className="row";
+ const back=document.createElement("button");back.type="button";back.className="btn";back.textContent="Back";back.disabled=i===0;back.addEventListener("click",()=>showLesson(i-1));
+ const next=document.createElement("button");next.type="button";next.className="btn pri lesson-next";
+ next.textContent=i===LESSONS.length-1?"Finish and go to Practice":"Next";
+ next.addEventListener("click",()=>{if(!l.kind){P.lessons[l.id]=true;save()}if(i===LESSONS.length-1)go("practice");else showLesson(i+1)});
+ if(l.kind&&!P.lessons[l.id])next.hidden=true;
+ nav.append(back,next);box.appendChild(nav);renderLessonList();
+ if(!$("v-learn").hidden){window.scrollTo(0,0);remember("learn",l.id)}
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fb(el,ok,html){el.classList.remove("ok","err");el.classList.add("feedback",ok?"ok":"err");el.innerHTML=html;el.hidden=false}
+function unlockNext(id){P.lessons[id]=true;save();const n=document.querySelector("#lesson .lesson-next");if(n)n.hidden=false}
+function sort1(box){
+ const S={pool:shuffle([0,1,2,3]),placed:[null,null,null,null],sel:null,lock:[false,false,false,false]};
+ box.innerHTML='<h2>Quick check: put the four stages in order</h2><p class="hint">Select a stage, then select the slot to place it in. Select a filled slot to pick it back up.</p><div class="pool" aria-label="Stages to place"></div><div class="slots"></div><div class="row"><button type="button" class="btn pri chk">Check my order</button></div><div class="feedback" hidden role="status"></div>';
+ const pool=box.querySelector(".pool"),slots=box.querySelector(".slots"),out=box.querySelector(".feedback");
+ const ord=["1st","2nd","3rd","4th"];
+ function r(){pool.innerHTML="";S.pool.filter(x=>S.placed.indexOf(x)<0).forEach(x=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=STAGE_NAMES[x];c.setAttribute("aria-pressed",S.sel===x);c.addEventListener("click",()=>{S.sel=S.sel===x?null:x;r()});pool.appendChild(c)});
+  if(!pool.children.length)pool.innerHTML='<span class="hint">All stages placed. Check your order.</span>';
+  slots.innerHTML="";for(let i=0;i<4;i++){const s=document.createElement("div");const v=S.placed[i];s.className="slot"+(S.sel!==null&&v===null?" target":"");s.tabIndex=0;s.setAttribute("role","button");
+   s.setAttribute("aria-label",ord[i]+" stage"+(v!==null?": "+STAGE_NAMES[v]+(S.lock[i]?", correct":", select to remove"):", empty"));
+   s.textContent=ord[i]+": "+(v!==null?STAGE_NAMES[v]+(S.lock[i]?" ✓":""):"(empty)");if(S.lock[i])s.classList.add("chip","ok");
+   const act=()=>{if(S.lock[i])return;if(v!==null){S.placed[i]=null}else if(S.sel!==null){S.placed[i]=S.sel;S.sel=null}r()};
+   s.addEventListener("click",act);s.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}});slots.appendChild(s)}}
+ box.querySelector(".chk").addEventListener("click",()=>{
+  if(S.placed.indexOf(null)>=0){fb(out,false,"<strong>Not ready yet.</strong>Place all four stages before checking.");return}
+  let all=true;for(let i=0;i<4;i++){if(S.placed[i]===i)S.lock[i]=true;else{all=false;S.placed[i]=null}}r();
+  if(all){fb(out,true,"<strong>That's the correct order.</strong>Excitement and Enthusiasm, then Irritability, Adaptation and Biculturalism. Remember that students often circle back through earlier stages.");box.querySelector(".chk").hidden=true;unlockNext("order")}
+  else fb(out,false,"<strong>Some are right, some aren't.</strong>Correct slots are locked with a ✓. The rest are back in the pool. Try again.")});
+ r();
+}
+function sort2(box){
+ const S={pool:shuffle(SORT2.map((_,i)=>i)),pl:{},sel:null,chk:{}};
+ box.innerHTML='<h2>Quick check: sort these examples into the right stage</h2><p class="hint">Select an example, then select the stage box it belongs in. Select a placed item to pick it back up.</p><div class="pool"></div><div class="buckets"></div><div class="row"><button type="button" class="btn pri chk">Check my sorting</button></div><div class="feedback" hidden role="status"></div>';
+ const pool=box.querySelector(".pool"),bk=box.querySelector(".buckets"),out=box.querySelector(".feedback");
+ function r(){pool.innerHTML="";S.pool.forEach(x=>{const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=SORT2[x].text;c.setAttribute("aria-pressed",S.sel===x);c.addEventListener("click",()=>{S.sel=S.sel===x?null:x;r()});pool.appendChild(c)});
+  if(!pool.children.length)pool.innerHTML='<span class="hint">All examples placed.</span>';
+  bk.innerHTML="";STAGE_NAMES.forEach((n,si)=>{const b=document.createElement("div");b.className="bucket"+(S.sel!==null?" target":"");b.tabIndex=0;b.setAttribute("role","button");b.setAttribute("aria-label",n+" box");
+   b.innerHTML="<h3>"+(si+1)+". "+n+"</h3><div class='items'></div>";const act=()=>{if(S.sel===null)return;S.pool=S.pool.filter(v=>v!==S.sel);S.pl[S.sel]=si;S.sel=null;r()};const it=b.querySelector(".items");
+   Object.keys(S.pl).map(Number).filter(x=>S.pl[x]===si).forEach(x=>{const c=document.createElement(S.chk[x]?"span":"button");if(!S.chk[x])c.type="button";c.className="chip"+(S.chk[x]?" ok":"");c.textContent=SORT2[x].text+(S.chk[x]?" ✓":"");
+    if(!S.chk[x])c.addEventListener("click",e=>{e.stopPropagation();if(S.sel!==null){act();return}delete S.pl[x];S.pool.push(x);r()});it.appendChild(c)});
+   b.addEventListener("click",act);b.addEventListener("keydown",e=>{if(e.target===b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();act()}});bk.appendChild(b)})}
+ box.querySelector(".chk").addEventListener("click",()=>{
+  if(Object.keys(S.pl).length<SORT2.length){fb(out,false,"<strong>A few are still unplaced.</strong>Sort all "+SORT2.length+" examples before checking.");return}
+  const wrong=[];Object.keys(S.pl).map(Number).forEach(x=>{if(S.pl[x]===SORT2[x].stage)S.chk[x]=true;else{wrong.push("“"+SORT2[x].text+"” fits better under "+STAGE_NAMES[SORT2[x].stage]+".");delete S.pl[x];S.pool.push(x)}});r();
+  if(!wrong.length){fb(out,true,"<strong>All correctly sorted.</strong>Nice work matching examples to the right stage.");box.querySelector(".chk").hidden=true;unlockNext("sort")}
+  else fb(out,false,"<strong>Some need another try.</strong>"+wrong.join(" "))});
+ r();
+}
+new Chat($("learn-coach"),{id:"lc",mode:"learn",section:"Learn (lesson helper)",
+ greeting:"Hi! Ask me anything about this lesson: what a word means, another way to explain it, or an example.",
+ starters:[{label:"Explain this another way",msg:"Can you explain this lesson another way?"},{label:"Give me an example",msg:"Can you give me an example of this?"}],
+ extra:()=>({lesson:{title:LESSONS[li].title,text:lessonText(LESSONS[li])}})});
+
+/* ================= SECTION 2: PRACTICE ================= */
+let si=0;
+function renderScenList(){const ol=$("scen-list");ol.innerHTML="";SC.forEach((s,i)=>{const x=document.createElement("li"),b=document.createElement("button");b.type="button";b.innerHTML=(P.scen[s.id]?'<span class="tick" aria-label="done">✓</span> ':"");b.appendChild(document.createTextNode((i+1)+". "+s.meta.split(" — ")[0]));if(i===si)b.setAttribute("aria-current","step");b.addEventListener("click",()=>showScen(i));x.appendChild(b);ol.appendChild(x)})}
+function opts(name,arr){return arr.map((o,i)=>'<div class="option"><input type="radio" name="'+name+'" id="'+name+i+'" value="'+i+'"><label for="'+name+i+'">'+o+'</label></div>').join("")}
+function mark(scope,name,correct){scope.querySelectorAll('input[name="'+name+'"]').forEach(inp=>{const o=inp.parentNode;o.classList.remove("correct-mark","incorrect-mark");const old=o.querySelector(".mk");if(old)old.remove();
+ if(+inp.value===correct){o.classList.add("correct-mark");o.querySelector("label").insertAdjacentHTML("beforeend",'<span class="mk"> ✓ (correct answer)</span>')}else if(inp.checked){o.classList.add("incorrect-mark");o.querySelector("label").insertAdjacentHTML("beforeend",'<span class="mk"> ✗ (your answer)</span>')}})}
+function showScen(i){
+ si=i;const s=SC[i],box=$("scen");renderScenList();
+ box.innerHTML='<p class="meta">Scenario '+(i+1)+' of '+SC.length+', '+s.meta.replace(" — ",", ")+'</p><div class="vignette"></div>'+
+ '<form class="mc"><fieldset><legend>Which stage of culture shock does this show?</legend>'+opts("st",s.stageOpts)+'</fieldset><div class="feedback st-fb" hidden></div>'+
+ '<fieldset><legend>What’s true about ethnocentrism in this moment?</legend>'+opts("et",s.ethnoOpts)+'</fieldset><div class="feedback et-fb" hidden></div>'+
+ '<div class="row"><button type="submit" class="btn pri">Check my answers</button></div><p class="hint mc-err" role="status"></p></form>'+
+ '<form class="refl" hidden><label class="lbl" for="refl-t">Your turn</label><p class="rp"></p><textarea id="refl-t"></textarea><p class="hint">Write at least a full sentence. No names or personal details.</p><p class="hint refl-err" role="status"></p><div class="row"><button type="submit" class="btn pri">Submit</button></div></form>'+
+ '<div class="after" hidden><div class="feedback"><strong>One way to think about it</strong><span class="smp"></span></div>'+
+ '<div class="row"><button type="button" class="btn ask coach-in">Get coach feedback on my answer</button></div><div class="feedback coach cfb" hidden aria-live="polite"></div>'+
+ '<div class="row"><button type="button" class="btn pri nxt"></button></div></div>';
+ box.querySelector(".vignette").textContent=s.text;box.querySelector(".rp").textContent=s.prompt;box.querySelector(".smp").textContent=s.sample;
+ box.querySelector(".nxt").textContent=i<SC.length-1?"Next scenario":"Practice with the coach";
+ const mc=box.querySelector(".mc"),refl=box.querySelector(".refl"),after=box.querySelector(".after");
+ mc.addEventListener("submit",e=>{e.preventDefault();const a=mc.querySelector('input[name=st]:checked'),b=mc.querySelector('input[name=et]:checked'),er=mc.querySelector(".mc-err");
+  if(!a||!b){er.textContent="Choose an answer for "+(!a&&!b?"both questions":!a?"the stage question":"the ethnocentrism question")+" before checking.";return}er.textContent="";
+  mark(mc,"st",s.stageCorrect);mark(mc,"et",s.ethnoCorrect);
+  const ra=+a.value===s.stageCorrect,rb=+b.value===s.ethnoCorrect;
+  fb(mc.querySelector(".st-fb"),ra,"<strong>"+(ra?"That's the right stage.":"Not quite the stage.")+"</strong>"+s.stageExplain);
+  fb(mc.querySelector(".et-fb"),rb,"<strong>"+(rb?"Right.":"Not quite.")+"</strong>"+s.ethnoExplain);
+  mc.querySelector("button[type=submit]").textContent="Check again";refl.hidden=false;});
+ refl.addEventListener("submit",e=>{e.preventDefault();const t=refl.querySelector("textarea"),v=t.value.trim(),er=refl.querySelector(".refl-err");
+  if(!v){er.textContent="This box is empty. Write at least a full sentence.";t.focus();return}
+  if(v.length<15){er.textContent="That's a bit short. Try a complete sentence.";t.focus();return}
+  if(safetyCheck(v,"Practice scenario reflection"))return;
+  er.textContent="";t.readOnly=true;refl.querySelector("button").hidden=true;after.hidden=false;P.scen[s.id]=true;save();
+  const ask=after.querySelector(".ask");ask.disabled=LOCKED;
+  ask.onclick=async()=>{if(LOCKED)return;const out=after.querySelector(".cfb");out.hidden=false;out.textContent="Thinking...";ask.disabled=true;P.coach.practice=true;save();
+   try{const j=await api("api/chat",{mode:"feedback",turns:[{role:"user",content:v}],feedback:{scenario:s.text,prompt:s.prompt,teach:s.key.teach}});
+    if(j.handoff){out.hidden=true;handoff(j.handoff,{excerpt:v,reason:j.reason,section:"Practice reflection feedback"});return}
+    out.innerHTML=md(j.text)}catch(err){out.textContent=(err&&err.text)||"Something went wrong.";ask.disabled=false}};
+  after.querySelector(".nxt").focus();});
+ box.querySelector(".nxt").addEventListener("click",()=>{if(i<SC.length-1)showScen(i+1);else setTab("practice","cprac")});
+ if(!$("v-practice").hidden)remember("practice","s"+i);
+}
+new Chat($("prac-coach"),{id:"pc",mode:"practice",wide:true,section:"Practice with the coach",
+ greeting:"Hi! I'll show you a moment from an exchange student's year and help you work out what's going on. Ready?",
+ starters:[{label:"Give me a scenario",msg:"I'd like to practice with a scenario."}]});
+
+let qi=null,qScore=0,qMissed=[];
+function startQuiz(){qi=0;qScore=0;qMissed=[];showQ()}
+function showQ(){
+ const q=QUIZ[qi],box=$("quiz");
+ box.innerHTML='<p class="meta">Question '+(qi+1)+' of '+QUIZ.length+'</p><form><fieldset><legend></legend>'+opts("qz",q.o)+'</fieldset><div class="feedback" hidden role="status"></div><div class="row"><button type="submit" class="btn pri chk">Check answer</button><button type="button" class="btn pri nx" hidden>'+(qi<QUIZ.length-1?"Next":"See my results")+'</button></div><p class="hint er" role="status"></p></form>';
+ box.querySelector("legend").textContent=q.q;
+ const f=box.querySelector("form");
+ f.addEventListener("submit",e=>{e.preventDefault();const c=f.querySelector("input:checked");if(!c){f.querySelector(".er").textContent="Pick an answer first.";return}
+  f.querySelector(".er").textContent="";const ok=+c.value===q.c;if(ok)qScore++;else qMissed.push(q);
+  mark(f,"qz",q.c);f.querySelectorAll("input").forEach(x=>x.disabled=true);
+  fb(f.querySelector(".feedback"),ok,"<strong>"+(ok?"Correct.":"Not quite.")+"</strong>"+q.e);f.querySelector(".chk").hidden=true;const nx=f.querySelector(".nx");nx.hidden=false;nx.focus()});
+ f.querySelector(".nx").addEventListener("click",()=>{if(qi<QUIZ.length-1){qi++;showQ()}else results()});
+}
+function results(){
+ const box=$("quiz");P.quizBest=Math.max(P.quizBest||0,qScore);save();
+ const pass=qScore>=QUIZ_PASS;
+ box.innerHTML='<h2>Results</h2><p class="score">'+qScore+' / '+QUIZ.length+'</p><p>'+(pass?"That counts toward your completion record.":"You need "+QUIZ_PASS+" or more for your completion record. Review the topics below and try again.")+'</p><div class="rv"></div><div class="row"><button type="button" class="btn again">Retake the knowledge check</button><button type="button" class="btn pri" data-go="cert">See my record</button></div>';
+ const rv=box.querySelector(".rv");
+ if(!qMissed.length)rv.innerHTML='<div class="feedback ok"><strong>Perfect score.</strong>You’ve got the core ideas down.</div>';
+ else{rv.innerHTML="<p><strong>Worth a second look:</strong></p>";qMissed.forEach(q=>{const d=document.createElement("div");d.className="feedback err";d.innerHTML="<strong></strong><span></span>";d.querySelector("strong").textContent=q.q;d.querySelector("span").textContent=q.e;
+  const b=document.createElement("button");b.type="button";b.className="btn";const target=q.go[0]==="learn"?LESSONS.find(l=>l.id===q.go[1]).title:"My toolkit";b.textContent="Review: "+target;b.addEventListener("click",()=>go(q.go[0],q.go[1]));
+  const r=document.createElement("div");r.className="row";r.appendChild(b);d.appendChild(r);rv.appendChild(d)})}
+ box.querySelector(".again").addEventListener("click",startQuiz);
+}
+
+/* ================= SECTION 3: TALK & TOOLKIT ================= */
+const KIT={chosen:[],plan:""};
+try{const k=JSON.parse(sessionStorage.getItem("csc-v3-kit")||"null");if(k){KIT.chosen=k.chosen||[];KIT.plan=k.plan||""}}catch(e){}
+function renderKit(){
+ const box=$("kit");
+ box.innerHTML='<h2>Strategies for the harder days</h2><p>Rough moments are a normal, expected part of the year, not a sign something’s wrong. Check any strategies that feel realistic for you. There’s no right number to pick.</p><fieldset><legend>My strategies</legend>'+
+ STRATS.map(s=>'<div class="option"><input type="checkbox" id="k-'+s.id+'" value="'+s.id+'"'+(KIT.chosen.indexOf(s.id)>=0?" checked":"")+'><label for="k-'+s.id+'"><strong>'+s.title+'</strong><br><span class="hint">'+s.desc+'</span></label></div>').join("")+
+ '</fieldset><label class="lbl" for="k-plan">Which one will you try first, and how?</label><textarea id="k-plan"></textarea><p class="hint">Write at least a full sentence. No names or personal details. This stays in this browser tab only.</p><p class="hint k-err" role="status"></p>'+
+ '<div class="row"><button type="button" class="btn pri k-save">Save my toolkit</button></div><div class="k-sum" hidden></div>';
+ box.querySelector("#k-plan").value=KIT.plan;
+ box.querySelector(".k-save").addEventListener("click",()=>{
+  const ch=[...box.querySelectorAll("input:checked")].map(x=>x.value),pl=box.querySelector("#k-plan").value.trim(),er=box.querySelector(".k-err");
+  if(!ch.length){er.textContent="Check at least one strategy, whichever feels most realistic for you.";return}
+  if(pl.length<10){er.textContent="Write at least a full sentence about which one you'll try first.";return}
+  if(safetyCheck(pl,"Toolkit plan"))return;
+  er.textContent="";KIT.chosen=ch;KIT.plan=pl;P.kit=true;save();try{sessionStorage.setItem("csc-v3-kit",JSON.stringify(KIT))}catch(e){}
+  const sum=box.querySelector(".k-sum");sum.hidden=false;sum.innerHTML='<div class="feedback ok"><strong>Your toolkit</strong><span class="a"></span><br><br><strong>What you’ll try first</strong><span class="b"></span></div><div class="row"><button type="button" class="btn pri to-chat">Talk it through with the coach</button></div>';
+  sum.querySelector(".a").textContent=ch.map(id=>STRATS.find(s=>s.id===id).title).join("; ")+".";sum.querySelector(".b").textContent=pl;
+  sum.querySelector(".to-chat").addEventListener("click",()=>setTab("talk","chat"));});
+}
+new Chat($("talk-coach"),{id:"tc",mode:"talk",wide:true,section:"Talk with the coach",
+ greeting:"Hi! I'm your Culture Shock Coach. Tell me what's going on, or what you expect might be hard. A few sentences is plenty, and no names please.",
+ starters:[{label:"Something is bothering me now",reply:"Okay. What's been happening, and how long have you been in your host country?"},{label:"I'm worried about something before I go",reply:"That's a great thing to think about early. What do you expect might be hard?"},{label:"I just got home",reply:"Welcome back. Coming home can be its own adjustment. What's it been like so far?"}],
+ extra:()=>({kit:KIT})});
+
+/* ================= COMPLETION RECORD + CERTIFICATE ================= */
+function renderCert(){
+ fillCheck($("cert-check"));const body=$("cert-body");
+ if(!(learnDone()&&practiceDone())){
+  body.innerHTML='<div class="feedback"><strong>Not finished yet.</strong>Complete the items above to unlock your certificate. Talk &amp; Toolkit isn\'t required.</div><div class="row noprint"><button type="button" class="btn pri" data-go="'+(learnDone()?"practice":"learn")+'">Keep going</button></div>';return}
+ let name="";try{name=localStorage.getItem("csc-v3-name")||""}catch(e){}
+ const d=new Date(P.doneAt||Date.now()).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+ body.innerHTML='<form class="noprint" id="cert-f"><label class="lbl" for="cert-n">Name for your certificate (optional, stays in this browser)</label><input type="text" id="cert-n" autocomplete="name"><div class="row"><button class="btn" type="submit">Update certificate</button><button class="btn pri" type="button" id="cert-print">Print or save as PDF</button></div></form>'+
+ '<article class="visa" aria-label="Certificate of completion"><div class="head"><img src="img/logo.png" alt="District 5010 Rotary Youth Exchange logo"><div><h2>Certificate of completion</h2><div class="hint">Culture Shock Coach, pre-departure training</div></div></div>'+
+ '<p>This certifies that</p><div class="who" id="cert-who"></div><p>has completed Level 1 (Learn) and Level 2 (Practice) of the Culture Shock Coach for District 5010 Rotary Youth Exchange Outbound students.</p>'+
+ '<div class="stamps"><div class="stamp">Learn complete</div><div class="stamp">Practice complete</div>'+(P.kit?'<div class="stamp" style="transform:rotate(-4deg);border-color:var(--sun);color:#9a6500">Toolkit built</div>':'')+'</div>'+
+ '<h3>Summary</h3><table><tr><td>Completed</td><td>'+d+'</td></tr><tr><td>Lessons</td><td>'+LESSONS.length+' of '+LESSONS.length+': the four stages, ethnocentrism and the ethnorelativism ladder, the competence ladder, reverse culture shock, plus two quick checks</td></tr>'+
+ '<tr><td>Scenarios</td><td>'+SC.length+' of '+SC.length+', each with a written reflection</td></tr><tr><td>Knowledge check</td><td>Best score '+P.quizBest+' of '+QUIZ.length+'</td></tr>'+
+ '<tr><td>AI coach used</td><td>'+(["learn","practice","talk"].filter(k=>P.coach[k]).map(k=>({learn:"Learn",practice:"Practice",talk:"Talk"})[k]).join(", ")||"No")+'</td></tr></table>'+
+ '<p class="hint">Building World Peace, one Student at a time.</p></article>';
+ const who=$("cert-who"),inp=$("cert-n");inp.value=name;who.textContent=name||"Outbound student";
+ $("cert-f").addEventListener("submit",e=>{e.preventDefault();name=inp.value.trim().slice(0,60);try{localStorage.setItem("csc-v3-name",name)}catch(err){}who.textContent=name||"Outbound student"});
+ $("cert-print").addEventListener("click",()=>window.print());
+}
+
+/* place the journey stops on the wave */
+(function(){const p=$("wavepath"),L=p.getTotalLength(),small=matchMedia("(max-width:640px)");
+ function place(){document.querySelectorAll(".journey .stop").forEach(g=>{const pt=p.getPointAtLength(L*+g.dataset.at),c=g.querySelector("circle"),t=g.querySelector(".t"),sb=g.querySelector(".sub");
+  c.setAttribute("cx",pt.x);c.setAttribute("cy",pt.y);c.setAttribute("r",small.matches?26:20);
+  const x=Math.min(Math.max(pt.x,small.matches?150:90),small.matches?850:910);
+  t.setAttribute("x",x);sb.setAttribute("x",x);t.setAttribute("y",pt.y-(small.matches?44:58));sb.setAttribute("y",pt.y-34)})}
+ place();small.addEventListener("change",place);})();
+
+/* ================= START ================= */
+renderKit();showLesson(0);showScen(0);renderHome();
+if(code()){$("app").hidden=false;go(location.hash.slice(1)||"home")}else showGate();
+
+})();
+</script></body></html>

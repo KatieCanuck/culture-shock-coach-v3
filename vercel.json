@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/chat.js": { "maxDuration": 60 },
+    "api/alert.js": { "maxDuration": 20 }
+  }
+}
