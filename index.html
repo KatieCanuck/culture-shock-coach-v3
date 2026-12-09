@@ -123,7 +123,10 @@ legend{font-weight:700;padding:0 6px}
 .buckets{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .bucket .items{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 ol.ladder li,ol.stage-list li{margin-bottom:8px}
-.illusion{max-width:320px;width:100%;border-radius:12px;display:block;margin:10px 0}
+.illusion{width:100%;border-radius:12px;display:block;border:1.5px solid var(--line);background:#fff}
+.pair{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin:14px 0}
+@media(min-width:600px){.pair{grid-template-columns:1fr 1fr;align-items:end}}
+.wstep{margin:8px 0 22px}.wfig{margin:8px 0;max-width:460px}.wfig img{aspect-ratio:4/3;object-fit:contain}
 figure.banner{margin:0 0 18px}figure.banner img{width:100%;display:block;border-radius:22px;max-height:340px;object-fit:cover;object-position:center 40%;border-bottom:8px solid var(--aurora)}
 figure.wave{margin:18px 0}figure.wave img{width:100%;border-radius:16px;display:block;border:1.5px solid var(--line)}
 figcaption{font-size:.86rem;color:var(--soft);margin-top:6px}
@@ -281,7 +284,7 @@ const SORT2=[
 {text:"Not having to translate in your head first",stage:3},{text:"Accepting different cultural values as just different, not wrong",stage:3}];
 
 const LESSONS=[
-{id:"warmup",title:"Warm-up: Look at this image",html:`<h2>Warm-up: Look at this image</h2><p>Take a moment before reading on.</p><img class="illusion" src="img/illusion.jpg" alt="A classic optical illusion drawing that can be seen as either a young woman looking away, or an old woman in profile."><p>Some people see a young woman looking away over her shoulder. Others see an old woman with a large nose, looking down. Both are really there. Look again and you may be able to switch between them.</p><p>Neither person is wrong. They're looking at exactly the same lines, just organizing what they see differently.</p><p>That's a lot like culture. When you see an unfamiliar custom, it's easy to assume it's “wrong,” when really you might just be looking at it with a different set of assumptions. Keep that in mind as you go.</p>`},
+{id:"warmup",title:"Warm-up: What do you see?",kind:"warmup"},
 {id:"stages",title:"The four stages",html:`<h2>Culture shock isn't one feeling. It's a cycle.</h2><p>Most exchange students move through some version of these four stages over the year, and often circle back through earlier ones more than once.</p><ol class="stage-list"><li><strong>Excitement and Enthusiasm.</strong> The “honeymoon” feeling: everything is new and worth saying yes to. Strongest right at the start.</li><li><strong>Irritability.</strong> The newness wears off. Real differences, ones deeper than food or language, start to feel frustrating.</li><li><strong>Adaptation.</strong> The longest stage. You learn the actual tools (language, habits, unwritten rules) through trial and error.</li><li><strong>Biculturalism.</strong> You're genuinely comfortable in two cultures. It often shows up right as it's time to leave.</li></ol><figure class="wave"><a href="img/wave.jpg" target="_blank" rel="noopener"><img src="img/wave.jpg" alt="Infographic: The Rotary Youth Exchange Journey, Navigating the Waves of Culture Shock. A wave rises for Phase 1, Excitement and Enthusiasm (the honeymoon), drops to the Month 4 Dip in December during Phase 2, Irritability and Reality, climbs through Phase 3, Adaptation and Adjustment, and curls into Phase 4, Biculturalism and Return, followed by reverse culture shock. Insets show the ethnocentrism to ethnorelativism mindset shift and the four steps of developing cultural competence." loading="lazy"></a><figcaption>The year as a wave. Tap the picture to open it full size.</figcaption></figure><div class="callout"><strong>Worth knowing ahead of time:</strong> for students who leave in August, the hardest point often lands around mid-December, about four months in. Missing a major holiday at home on top of culture shock can hit hard. It's normal, not a sign anything is wrong.</div>`},
 {id:"order",title:"Quick check: Order the stages",kind:"sort1"},
 {id:"sort",title:"Quick check: Sort the examples",kind:"sort2"},
@@ -289,9 +292,20 @@ const LESSONS=[
 {id:"competence",title:"The competence ladder",html:`<h2>The competence ladder</h2><p>Becoming comfortable in a new culture works a lot like learning any other skill. There are four stages:</p><ol class="stage-list"><li><strong>Unconscious Incompetence.</strong> You don't know how to do something, and you don't even know you don't know. Example: greeting someone the way you would at home, with no idea it might come across as rude here.</li><li><strong>Conscious Incompetence.</strong> You know you're doing it wrong, but you don't have the skill to fix it yet. Example: you know locals greet each other differently, but your language isn't there yet.</li><li><strong>Conscious Competence.</strong> You can do it correctly, but you have to think about it every time. Example: you remember to ask about someone's family when you greet them, but you have to consciously remind yourself.</li><li><strong>Unconscious Competence.</strong> You do it right without thinking. This is what biculturalism looks like in practice.</li></ol>`},
 {id:"reverse",title:"Coming home: reverse culture shock",html:`<h2>Coming home has its own adjustment</h2><p>It might be the last thing on your mind right now, but it's worth knowing before you leave: coming home at the end of the year often brings its own culture shock, sometimes called <strong>reverse culture shock</strong> or <strong>re-entry shock</strong>. If you have a genuinely good, mind-broadening exchange, you will very likely go through some version of it. That's not a bad sign. It's a sign the year changed you.</p><p>Returning students often move through stages of their own:</p><ol class="stage-list"><li><strong>Euphoria.</strong> Non-stop excitement about your experiences and a sense that you're now a “citizen of the world.”</li><li><strong>Hostility and Rejection.</strong> Frustration with everything back home, often because you weren't ready to leave, or expected things (or people) to have stayed the same.</li><li><strong>Denial and Reversion.</strong> Acting like nothing's changed, including yourself, and insisting it's great to be back and fitting right back in.</li><li><strong>Eventual Adaptation.</strong> Genuinely integrating what you learned abroad into your life at home: biculturalism in both directions.</li></ol><p>Some things returning exchange students commonly say:</p><ul><li>“My parents expect me to be the same person I was when I left.”</li><li>“I feel closer to my host family than I expected, and a little guilty about that.”</li><li>“Nobody here seems to understand what the year was actually like.”</li></ul><p>None of that means anything went wrong. It means you'll need some of the same patience with coming home that you needed with leaving.</p>`},
 {id:"recap",title:"Recap",html:`<h2>A quick recap</h2><p>Over the year, expect to move through excitement, irritability, adaptation, and eventually biculturalism, probably more than once and not always in order. You'll be building real skill the whole way, from not knowing what you don't know to doing things right without thinking.</p><p>When something about your host culture feels frustrating or just plain wrong, pause and ask: <strong>is this actually wrong, or just different from what I'm used to?</strong> That question is the whole move from ethnocentrism to ethnorelativism.</p><p>And when it's time to come home, you'll have a head start: you'll already know what a hard, temporary, normal adjustment feels like from the inside.</p><p>Next: try the scenarios in <strong>2. Practice</strong>, then build your toolkit in <strong>3. Talk &amp; Toolkit</strong>.</p>`}];
-const SORT_TEXT={order:"Quick check: put the four stages in order. Correct order: Excitement and Enthusiasm, Irritability, Adaptation, Biculturalism.",
+const SORT_TEXT={warmup:"Warm-up: two ambiguous images. Image 1 can be seen as a young woman looking away or an old woman looking down. Image 2 can be seen as a duck facing left or a rabbit facing right. Both are really there; nobody is wrong. Like culture: an unfamiliar custom may look wrong when you are just seeing it through different assumptions, and once someone from the host culture shows you how they see it, you can often see it too.",order:"Quick check: put the four stages in order. Correct order: Excitement and Enthusiasm, Irritability, Adaptation, Biculturalism.",
 sort:"Quick check: sort examples into stages. "+SORT2.map(x=>x.text+" = "+STAGE_NAMES[x.stage]).join("; ")};
 
+const WARM=[
+{img:"img/illusion.jpg",alt:"A classic optical illusion drawing of a woman's head and shoulders in a fur collar and feathered hat.",
+ opts:["A young woman looking away","An old woman looking down"],
+ both:"You spotted both. Many people only see one at first.",
+ one:["Many people see the young woman first. Now look for the old woman: the young woman's chin and jaw are the old woman's big nose, her ear is the old woman's eye, and her necklace is the old woman's mouth.","Many people see the old woman first. Now look for the young woman: the old woman's nose is the young woman's chin and jaw, her eye is the young woman's ear, and her mouth is the young woman's necklace."],
+ none:"Look again for a woman's face. Some people see a young woman turned away from us; others see an old woman in profile with a large nose. Both are really there."},
+{img:"img/duck-rabbit.jpg",alt:"A classic black-and-white drawing of an animal's head.",
+ opts:["A duck","A rabbit"],
+ both:"You spotted both. Many people only see one at first.",
+ one:["Now look for the rabbit, facing right: the duck's bill is the rabbit's two long ears, and the little bump at the back of the head is the rabbit's mouth.","Now look for the duck, facing left: the rabbit's two ears are the duck's open bill, and the rabbit's mouth is the back of the duck's head."],
+ none:"Look again for an animal's head. Some people see a duck facing left; others see a rabbit facing right. Both are really there."}];
 const SC=[
 {id:1,meta:"Osaka, Japan — Day 4",text:"I've been in Osaka for four days and I already love it here! I tried octopus balls from a street stand, bowed to everyone (probably too much), and said yes when my host brother invited me to a baseball game even though I didn't understand half of what was happening. Everything feels like an adventure right now.",
  stageOpts:STAGE_NAMES,stageCorrect:0,stageExplain:"This is classic Excitement and Enthusiasm: trying new food, saying yes to almost anything, and treating small mishaps (over-bowing) as fun rather than frustrating. This stage is usually strongest in the first few weeks.",
@@ -518,7 +532,7 @@ function lessonText(l){if(l.kind)return SORT_TEXT[l.id];const d=document.createE
 function renderLessonList(){const ol=$("lesson-list");ol.innerHTML="";LESSONS.forEach((l,i)=>{const x=document.createElement("li"),b=document.createElement("button");b.type="button";b.innerHTML=(P.lessons[l.id]?'<span class="tick" aria-label="done">✓</span> ':"")+(i+1)+". ";b.appendChild(document.createTextNode(l.title));if(i===li)b.setAttribute("aria-current","step");b.addEventListener("click",()=>showLesson(i));x.appendChild(b);ol.appendChild(x)})}
 function showLesson(i){
  if(i<0)i=0;li=i;const l=LESSONS[i],box=$("lesson");
- if(l.kind==="sort1")sort1(box);else if(l.kind==="sort2")sort2(box);else box.innerHTML=l.html;
+ if(l.kind==="warmup")warmup(box);else if(l.kind==="sort1")sort1(box);else if(l.kind==="sort2")sort2(box);else box.innerHTML=l.html;
  const nav=document.createElement("div");nav.className="row";
  const back=document.createElement("button");back.type="button";back.className="btn";back.textContent="Back";back.disabled=i===0;back.addEventListener("click",()=>showLesson(i-1));
  const next=document.createElement("button");next.type="button";next.className="btn pri lesson-next";
@@ -531,6 +545,32 @@ function showLesson(i){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function fb(el,ok,html){el.classList.remove("ok","err");el.classList.add("feedback",ok?"ok":"err");el.innerHTML=html;el.hidden=false}
 function unlockNext(id){P.lessons[id]=true;save();const n=document.querySelector("#lesson .lesson-next");if(n)n.hidden=false}
+function warmup(box){
+ box.innerHTML='<h2>Warm-up: What do you see?</h2><p>Look at each picture for a few seconds before you answer. There are no wrong answers.</p><div class="warm"></div>';
+ const area=box.querySelector(".warm");
+ function step(k){
+  const w=WARM[k],d=document.createElement("div");d.className="wstep";
+  d.innerHTML='<h3>Image '+(k+1)+'</h3><figure class="wfig"><img class="illusion" src="'+w.img+'" alt=""></figure>'+
+   '<fieldset><legend>What do you see? Check everything you can see.</legend>'+w.opts.map((o,i)=>'<div class="option"><input type="checkbox" id="w'+k+'-'+i+'" value="'+i+'"><label for="w'+k+'-'+i+'">'+o+'</label></div>').join("")+'</fieldset>'+
+   '<p class="hint werr" role="status"></p><div class="row"><button type="button" class="btn pri wchk">Check</button></div><div class="feedback" hidden role="status"></div>';
+  d.querySelector("img").alt=w.alt;area.appendChild(d);
+  d.querySelector(".wchk").addEventListener("click",()=>{
+   const ch=[...d.querySelectorAll("input:checked")].map(x=>+x.value),out=d.querySelector(".feedback");
+   if(!ch.length){d.querySelector(".werr").textContent="Check at least one, whichever you see first.";return}
+   d.querySelector(".werr").textContent="";d.querySelectorAll("input").forEach(x=>x.disabled=true);d.querySelector(".wchk").hidden=true;
+   const msg=ch.length===2?w.both:w.one[ch[0]];
+   fb(out,true,"<strong>"+(ch.length===2?"Nice eye.":"You saw "+w.opts[ch[0]].toLowerCase()+".")+"</strong>"+msg+" Look again: can you switch between them?");
+   if(k<WARM.length-1)step(k+1);else finish();
+   setTimeout(()=>{const n=area.lastElementChild;if(n&&n.scrollIntoView)n.scrollIntoView({behavior:"smooth",block:"start"})},150);
+  });
+ }
+ function finish(){
+  const d=document.createElement("div");d.className="callout";
+  d.innerHTML='<h3>So who was right?</h3><p>Everyone. In both pictures, both images are really there. Everyone is looking at exactly the same lines, just organizing what they see differently. Sometimes you can\'t see the other one at all until someone points it out, and then it\'s hard to un-see.</p><p>That\'s a lot like culture. When you see an unfamiliar custom, it\'s easy to assume it\'s “wrong,” when really you might be looking at it with a different set of assumptions. And just like with these pictures, once someone in your host country shows you how they see it, you can often start to see it too. Keep that in mind as you go.</p>';
+  area.appendChild(d);unlockNext("warmup");
+ }
+ step(0);
+}
 function sort1(box){
  const S={pool:shuffle([0,1,2,3]),placed:[null,null,null,null],sel:null,lock:[false,false,false,false]};
  box.innerHTML='<h2>Quick check: put the four stages in order</h2><p class="hint">Select a stage, then select the slot to place it in. Select a filled slot to pick it back up.</p><div class="pool" aria-label="Stages to place"></div><div class="slots"></div><div class="row"><button type="button" class="btn pri chk">Check my order</button></div><div class="feedback" hidden role="status"></div>';
